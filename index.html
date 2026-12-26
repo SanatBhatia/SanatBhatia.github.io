@@ -16,7 +16,7 @@ nav{min-height:66px;display:flex;align-items:center;justify-content:space-betwee
 .hero{padding:92px 0 72px}.eyebrow,.meta,.type{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:800}
 h1{font-size:clamp(44px,7vw,76px);letter-spacing:-.065em;line-height:1.03;margin:16px 0 20px}.lead{max-width:800px;color:var(--body-copy);font-size:19px;line-height:1.7}
 .hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.btn{display:inline-block;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--button-bg);color:var(--ink);font-size:13px;font-weight:650}.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.theme-toggle{cursor:pointer;font:inherit;white-space:nowrap}.theme-toggle:hover{border-color:var(--accent)}
+.theme-toggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer;white-space:nowrap;padding:5px 10px 5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted);font:600 12px/1 inherit;transition:border-color .2s,background .2s}.theme-toggle:hover{border-color:var(--accent)}.switch-track{position:relative;display:inline-flex;align-items:center;width:42px;height:24px;padding:3px;border-radius:999px;background:#d8deea;transition:background .25s}.switch-track:after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .25s}.switch-symbol{position:absolute;right:5px;top:3px;font-size:12px;line-height:18px}.switch-track:after{z-index:1}:root[data-theme="dark"] .switch-track{background:#526da8}:root[data-theme="dark"] .switch-track:after{transform:translateX(18px)}:root[data-theme="dark"] .switch-symbol{left:5px;right:auto}
 section{padding:58px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:25px}h2{font-size:28px;letter-spacing:-.04em;margin:0}.sub{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:42px}.copy p{color:#46536a;margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{background:var(--soft);color:var(--chip-ink);padding:5px 10px;border-radius:99px;font-size:12px;font-weight:650}
 .facts{border-left:2px solid var(--line);padding-left:20px}.facts div{margin-bottom:14px}.facts strong{display:block;font-size:13px}.facts span{color:var(--muted);font-size:13px}
@@ -28,7 +28,7 @@ section{padding:58px 0;border-top:1px solid var(--line)}.section-head{display:fl
 </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="#home">SANAT BHATIA</a><div class="navlinks"><a href="#about">About</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#manuscripts">Manuscripts</a><a href="#projects">Projects</a><a href="#contact">Contact</a><button class="btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">🌙 Dark</button></div></nav></header>
+<header><nav class="wrap"><a class="brand" href="#home">SANAT BHATIA</a><div class="navlinks"><a href="#about">About</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#manuscripts">Manuscripts</a><a href="#projects">Projects</a><a href="#contact">Contact</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span>Theme</span><span class="switch-track" aria-hidden="true"><span class="switch-symbol">☾</span></span></button></div></nav></header>
 <main class="wrap">
 <div class="hero" id="home">
 <div class="eyebrow">Machine Learning · Efficient AI · Language Models</div>
@@ -113,7 +113,7 @@ section{padding:58px 0;border-top:1px solid var(--line)}.section-head{display:fl
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     const dark = theme === 'dark';
-    toggle.textContent = dark ? '☀️ Light' : '🌙 Dark';
+    toggle.querySelector('.switch-symbol').textContent = dark ? '☀' : '☾';
     toggle.setAttribute('aria-pressed', String(dark));
     toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
   }
